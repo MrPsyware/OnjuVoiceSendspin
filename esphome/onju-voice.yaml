@@ -23,7 +23,7 @@ esphome:
   min_version: 2026.11.0
   project:
     name: mrpsyware.onju_voice_sendspin
-    version: "2.2.0-dev.1"
+    version: "2.2.0-dev.2"
   on_boot:
     then:
       - light.turn_on:
@@ -493,8 +493,8 @@ light:
           name: track_progress
           update_interval: 250ms
           lambda: |-
-            constexpr int dim_blue = 112;
-            constexpr int bright_blue = 255;
+            const Color dim_blue(0, 0, 112);
+            const Color yellow(255, 255, 0);
             const float duration = id(track_duration).state;
             float progress = 0.0f;
             if (id(sendspin_source).get_state() == media_source::MediaSourceState::PLAYING &&
@@ -504,8 +504,7 @@ light:
             const float filled_leds = progress * it.size();
             for (int i = 0; i < it.size(); ++i) {
               const float fill = std::clamp(filled_leds - i, 0.0f, 1.0f);
-              const auto blue = static_cast<uint8_t>(dim_blue + (bright_blue - dim_blue) * fill);
-              it[i] = Color(0, 0, blue);
+              it[i] = dim_blue.gradient(yellow, static_cast<uint8_t>(fill * 255.0f));
             }
       - addressable_lambda:
           name: show_volume

@@ -236,7 +236,7 @@ The package pins Audio Stack v2026.12.0 and sets `rx_data_delay: pos_edge` to al
 
 ### Music playback light
 
-With **Music Playback Light** enabled, the four top LEDs brighten blue from left to right during Sendspin playback. Each LED covers one quarter of the track. Direct HTTP playback and streams without a known duration show four dim blue LEDs.
+With **Music Playback Light** enabled, the four top LEDs fade from dim blue to yellow from left to right during Sendspin playback. Each LED covers one quarter of the track. Direct HTTP playback and streams without a known duration show four dim blue LEDs.
 
 ## Firmware Updates
 
@@ -270,7 +270,7 @@ A ringing alarm takes priority over a ringing timer. Both take priority over pla
 | Cyan | Outer LEDs, then inner LEDs, then steady | Listening to your command |
 | Multicolor | Random colors across the LEDs | Processing |
 | Cyan | Scan | Playing an announcement or Assist response |
-| Blue | Track progress or dim steady | Playing media |
+| Dim blue to yellow | Track progress or steady dim blue for streams without duration | Playing media |
 | Orange | Proportional bar | Timer countdown |
 | Red | Alternating outer and inner pairs | Timer ringing |
 | Red | Fast blink | Alarm clock ringing |
