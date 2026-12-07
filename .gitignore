@@ -1,0 +1,11 @@
+/.venv/
+/.esphome/
+/config.yaml
+secrets.yaml
+secrets.yml
+.env
+.env.*
+*.bin
+*.elf
+__pycache__/
+.pytest_cache/

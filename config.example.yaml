@@ -1,0 +1,21 @@
+substitutions:
+  name: my-onju-voice
+  friendly_name: Living Room Voice
+
+packages:
+  onju_voice: !include esphome/onju-voice.yaml
+
+esphome:
+  name_add_mac_suffix: false
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - id: !extend onju_ota
+    encryption: {}

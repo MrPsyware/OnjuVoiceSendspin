@@ -1,0 +1,2 @@
+# This audio stack revision uses the ESPHome 2026.9 ring buffer API.
+esphome==2026.9.1
