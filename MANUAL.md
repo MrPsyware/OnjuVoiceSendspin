@@ -50,6 +50,8 @@ To change available models, edit the `models` list. ESPHome includes several bui
 
 The **Use Wake Word** switch in Home Assistant and the hardware mute switch control wake word detection. The top LEDs stay off during idle wake word detection and light up when Assist starts listening to a command.
 
+On the Home Assistant device page, **Wake Word Confidence** sets the on-device detection threshold for both models. It defaults to 97% and saves across reboots. Changes apply live after a brief pause in detection. If 97% misses your wake word in a quiet room, try 92%. Lower values make detection easier and can trigger Assist unintentionally.
+
 ## Voice Commands
 
 The Onju Voice works with Home Assistant's voice assistant pipeline. After the wake word is detected, speak your command — the device streams audio to HA for processing.
