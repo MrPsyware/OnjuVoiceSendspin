@@ -3,7 +3,7 @@
 # Google Nest Mini (2nd gen) into a Home Assistant voice satellite.
 #
 # Adapted from benklop/onju-voice-satellite, which uses Idskov/onju-voice-esphome
-# v1.5.1 (6b1809d) and a fork of n-IA-hane/esphome-audio-stack for duplex I2S.
+# v1.5.1 (6b1809d). Duplex I2S uses n-IA-hane/esphome-audio-stack.
 #
 # Hardware: Onju Voice PCB (ESP32-S3) by justLV
 #   I2S: LRCLK=GPIO13, BCLK=GPIO18, DOUT=GPIO12, DIN=GPIO17
@@ -20,13 +20,10 @@ esphome:
   name: ${name}
   name_add_mac_suffix: true
   friendly_name: ${friendly_name}
-  min_version: 2026.9.0  # esphome-audio-stack v2026.10.x targets ESPHome 2026.9+
+  min_version: 2026.11.0
   project:
     name: mrpsyware.onju_voice_sendspin
-    version: "2.2.0"
-  platformio_options:
-    board_build.flash_mode: dio
-    board_build.arduino.memory_type: qio_opi
+    version: "2.2.0-dev"
   on_boot:
     then:
       - light.turn_on:
@@ -59,15 +56,16 @@ esphome:
 
 
 dashboard_import:
-  package_import_url: github://MrPsyware/OnjuVoiceSendspin/esphome/onju-voice.yaml@main
+  package_import_url: github://MrPsyware/OnjuVoiceSendspin/esphome/onju-voice.yaml@dev
 
 esp32:
   board: esp32-s3-devkitc-1
   flash_size: 8MB  # dual-mic AFE ~2.6 MB; 4 MB app partitions overflow
+  flash_mode: dio
+  cpu_frequency: 240MHz
   framework:
     type: esp-idf
     sdkconfig_options:
-      CONFIG_ESP32S3_DEFAULT_CPU_FREQ_240: "y"
       # Dual-mic AFE + kept I2S DMA leaves too little internal RAM for TLS.
       CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC: "y"
       # 64 KB data cache would steal 32 KB of that heap (ESP-IDF: the extra
@@ -159,16 +157,14 @@ time:
               }
 
 # --- Audio ---
-# Shared I2S (two SPH0645 MEMS + I2S amp, no codec). Native i2s_audio cannot
-# own both directions on one clock; two buses with allow_other_uses
-# corrupts audio. One stack owner runs mics + speaker together.
+# Shared I2S (two SPH0645 MEMS + I2S amp, no codec). Audio Stack owns
+# the bus and passes both microphone channels and a playback reference to AFE.
 # Physical bus 48 kHz; mic / AFE / MWW stay 16 kHz.
 # Software AFE is not XMOS — barge-in is usable, wake-word-during-loud-
 # music is not 100%. Overlay rx_mic_slots: [right, left] if BSS is inverted.
 
 external_components:
-  # Pin the fork with standard dual-mic I2S and support for idle_teardown.
-  - source: github://benklop/esphome-audio-stack@dc5f615158cf77a1fd08cce48b295c09e311ae10
+  - source: github://n-IA-hane/esphome-audio-stack@v2026.12.0
     components: [esp_audio_stack, esp_afe]
     refresh: never
 
@@ -200,9 +196,9 @@ esp_audio_stack:
   correct_dc_offset: true  # SPH0645 DC bias
   rx_slot_mode: stereo
   rx_mic_slots: [left, right]
+  # Align SPH0645 samples on the shared bus across audio session starts.
+  rx_data_delay: pos_edge
   buffers_in_psram: true
-  # VA drops the mic between STT and MWW; recreating 768-frame DMA then OOMs.
-  idle_teardown: false
   processor_id: afe_processor
   aec_reference: ring_buffer
   aec_reference_buffer_ms: 120

@@ -4,12 +4,14 @@ ESPHome firmware for the [Onju Voice PCB](https://github.com/justLV/onju-voice),
 
 This project is adapted from [Ben Klopfenstein’s Onju Voice Satellite](https://github.com/benklop/onju-voice-satellite). It retains the dual-mic ESP-SR front end and shared I²S bus, and adds native Sendspin playback, announcement ducking, track progress on the four top LEDs, and separate touch gestures for music and Assist.
 
+The `dev` branch is for testing ESPHome 2026.11.2 and Audio Stack v2026.12.0, including the Onju microphone timing fix. Use the [main branch](https://github.com/MrPsyware/OnjuVoiceSendspin/tree/main) for the stable package.
+
 ## Requirements
 
 - Onju Voice PCB installed in a second-generation Google Nest Mini. [PCB transplant video](https://youtu.be/VaQkc-sgc04) · [Nest Mini disassembly](https://www.ifixit.com/Teardown/Google+Nest+Mini+(2nd+generation)+Teardown/130974)
-- ESPHome 2026.9.0 or newer. The local build pins 2026.9.1.
+- ESPHome 2026.11.0 or newer. The local build pins 2026.11.2.
 - Home Assistant with an Assist pipeline for voice commands, timers, and announcements.
-- Music Assistant with its Sendspin player provider for synchronized music. [Music Assistant Sendspin setup](https://www.music-assistant.io/player-support/sendspin/)
+- Music Assistant 2.10.7 or newer on the stable channel, with its Sendspin player provider for synchronized music. Update Music Assistant before flashing this firmware so it can connect using encrypted Sendspin. [ESPHome October release](https://esphome.io/blog/2026/10/21/esphome-2026-10/) · [Music Assistant Sendspin setup](https://www.music-assistant.io/player-support/sendspin/)
 
 ## Install with ESPHome Device Builder
 
@@ -21,7 +23,7 @@ substitutions:
   friendly_name: Living Room Voice
 
 packages:
-  onju_voice: github://MrPsyware/OnjuVoiceSendspin/esphome/onju-voice.yaml@main
+  onju_voice: github://MrPsyware/OnjuVoiceSendspin/esphome/onju-voice.yaml@dev
 
 esphome:
   name_add_mac_suffix: false

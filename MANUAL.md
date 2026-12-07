@@ -230,7 +230,7 @@ The shared 48 kHz I²S bus keeps both microphones and the speaker available duri
 
 Assist TTS and other announcements use a separate HTTP source in the 48 kHz mixer. Music ducks by 18 dB during the announcement and returns to its prior level with a 600 ms fade after the announcement drains. RTTTL alerts use another mixer input, so timer alerts can sound over music. Wake word detection resumes after the voice session and its announcement finish.
 
-The package pins the dual-mic audio stack revision from [Ben Klopfenstein’s fork](https://github.com/benklop/esphome-audio-stack). The mixer and media source task stacks, Sendspin decode memory, and the echo-cancellation reference ring use PSRAM to reduce internal RAM pressure.
+The package pins Audio Stack v2026.12.0 and sets `rx_data_delay: pos_edge` to align the SPH0645 microphone samples across audio session starts. The mixer and media source task stacks, Sendspin decode memory, and the echo-cancellation reference ring use PSRAM to reduce internal RAM pressure. [Audio Stack release notes](https://github.com/n-IA-hane/esphome-audio-stack/releases/tag/v2026.12.0)
 
 ### Music playback light
 
